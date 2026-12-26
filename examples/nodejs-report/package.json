@@ -1,0 +1,7 @@
+{
+  "name": "piku-stock-report",
+  "private": true,
+  "dependencies": {
+    "@primitivesystemsdev/first-worker": "0.31.0"
+  }
+}
