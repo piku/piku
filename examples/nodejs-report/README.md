@@ -33,7 +33,9 @@ git push piku HEAD:master
 
 A push can succeed even if npm or release fails. Wait for `"ok":true`
 from the release check. On a fresh data directory, create the worker
-and an empty queue once. Wait for `Queue ready`.
+and an empty queue once. Wait for `Queue ready`. Keep the supplied
+`report.json` unchanged. Setup saves it for the fixed request ID
+`stock-350`, so a later push cannot correct an input already queued.
 
 ```sh
 ssh piku@your_server run stockreport sh report.sh init

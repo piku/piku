@@ -9,7 +9,12 @@ if [ "$1" = release ] || [ "$1" = init ]; then
     node -e 'const name = "@primitivesystemsdev/first-worker";
         const pkg = require(process.env.VIRTUAL_ENV + "/node_modules/" + name + "/package.json");
         if (pkg.version !== require("./package.json").dependencies[name])
-            throw Error("Check the installed worker version")'
+            throw Error("Check the installed worker version");
+        const sample = {seed: 2026, stock: 350, trials: 1000000};
+        if (!require("node:util").isDeepStrictEqual(require("./report.json"), sample)) {
+            console.error("Restore the original report.json for stock-350");
+            process.exitCode = 1;
+        }'
 fi
 cd "${DATA_ROOT:?Missing Piku app data directory}"
 worker=first-job/worker.mjs
@@ -30,6 +35,10 @@ case "$1" in
         fi
         exec "$cli" --check-input < "$input" ;;
     init)
+        "$cli" --check-input < "$input" >/dev/null || {
+            echo 'Run the release check and restore report.json before setup.' >&2
+            exit 1
+        }
         "$cli" --init --forecast --separate-state >/dev/null
         cd forecast-worker
         node "$worker" prepare-state >/dev/null
