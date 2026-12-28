@@ -1,0 +1,2 @@
+release: sh report.sh release
+cron: */5 * * * * sh report.sh tick

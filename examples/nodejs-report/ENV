@@ -1,0 +1,2 @@
+NODE_VERSION=24.24.0
+NODE_PACKAGE_MANAGER=npm --package-lock=false --ignore-scripts
